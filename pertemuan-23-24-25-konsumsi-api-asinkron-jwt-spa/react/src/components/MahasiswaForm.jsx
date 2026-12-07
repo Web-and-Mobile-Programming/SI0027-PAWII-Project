@@ -1,7 +1,7 @@
 // Mini Project - Pertemuan 23-24-25: Controlled form dengan validasi sisi klien (sudah lengkap dari Pertemuan 21-22)
 // onTambah kini memanggil API sungguhan lewat Axios di App.jsx.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function validate(form) {
   const errors = {};
@@ -10,10 +10,22 @@ function validate(form) {
   return errors;
 }
 
-function MahasiswaForm({ onTambah }) {
-  const [form, setForm] = useState({ nama: "", nim: "" });
+function MahasiswaForm({ onSimpan, prodiList, editing, onBatal }) {
+  const [form, setForm] = useState({ nama: "", nim: "", prodiId: "" });
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
+
+  useEffect(() => {
+    if (editing) {
+      setForm({
+        nama: editing.nama || "",
+        nim: editing.nim || "",
+        prodiId: editing.prodiId?._id || editing.prodiId || "",
+      });
+    } else {
+      setForm({ nama: "", nim: "", prodiId: "" });
+    }
+  }, [editing]);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -33,8 +45,8 @@ function MahasiswaForm({ onTambah }) {
     setTouched({ nama: true, nim: true });
     if (Object.keys(validationErrors).length > 0) return;
 
-    onTambah({ ...form });
-    setForm({ nama: "", nim: "" });
+    onSimpan({ ...form, prodiId: form.prodiId || undefined });
+    setForm({ nama: "", nim: "", prodiId: "" });
     setTouched({});
     setErrors({});
   }
@@ -63,9 +75,27 @@ function MahasiswaForm({ onTambah }) {
         {touched.nim && errors.nim && <span className="error">{errors.nim}</span>}
       </div>
 
-      <button type="submit" disabled={Object.keys(validate(form)).length > 0}>
-        Tambah
-      </button>
+      <div className="field">
+        <select
+          name="prodiId"
+          value={form.prodiId}
+          onChange={handleChange}
+        >
+          <option value="">Pilih prodi (opsional)</option>
+          {prodiList.map((prodi) => (
+            <option key={prodi._id} value={prodi._id}>{prodi.nama}</option>
+          ))}
+        </select>
+      </div>
+
+      <div className="form-actions">
+        <button type="submit" disabled={Object.keys(validate(form)).length > 0}>
+          {editing ? "Simpan Perubahan" : "Tambah"}
+        </button>
+        {editing && (
+          <button type="button" className="secondary" onClick={onBatal}>Batal</button>
+        )}
+      </div>
     </form>
   );
 }

@@ -7,11 +7,11 @@ Mini-project pendamping untuk materi slide `Materi-Pertemuan-23-24-25-Konsumsi-A
 Menghubungkan aplikasi React & Angular dari Pertemuan 17-22 ke **backend sungguhan** (Pertemuan 13-14): mengambil & mengirim data lewat Axios (React) / HttpClient (Angular), menangani status loading/error, login dari SPA, dan menyertakan token JWT otomatis lewat interceptor. Disediakan dalam **dua varian stack** - pilih salah satu sesuai stack project akhir Anda.
 
 ## Struktur
-
 ```
 pertemuan-23-24-25-konsumsi-api-asinkron-jwt-spa/
 ├── react/     # React (Vite) - berisi // TODO baru (Axios GET/POST & login)
 └── angular/   # Angular Standalone - berisi // TODO baru (HttpClient GET/POST & login)
+└── backend/   # Backend Express, JWT, MongoDB, dan CRUD mahasiswa/prodi
 ```
 
 Component tree bertambah satu komponen baru: `App`/`AppComponent` -> `PageHeader`, **`LoginForm`**/`MahasiswaForm` (bergantian sesuai status login), `SearchBar`, `MahasiswaList` -> `MahasiswaCard`. Data mahasiswa **tidak lagi statis** - diambil & disimpan lewat backend Pertemuan 13-14 yang sungguhan.
