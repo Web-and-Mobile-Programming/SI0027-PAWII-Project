@@ -1,5 +1,5 @@
-// Mini Project - Pertemuan 13-14: Route Mahasiswa
-// TODO 3: pasang middleware verifyToken pada route POST, PUT, DELETE (GET tetap publik).
+// Solusi Referensi - Pertemuan 13-14: Route Mahasiswa
+// GET tetap publik; POST/PUT/DELETE dilindungi verifyToken.
 
 const express = require("express");
 const router = express.Router();
@@ -8,9 +8,8 @@ const verifyToken = require("../middlewares/verifyToken");
 
 router.get("/", mahasiswaController.getAll);
 router.get("/:id", mahasiswaController.getById);
-
-// TODO: router.post('/', verifyToken, mahasiswaController.create);
-// TODO: router.put('/:id', verifyToken, mahasiswaController.update);
-// TODO: router.delete('/:id', verifyToken, mahasiswaController.remove);
+router.post("/", verifyToken, mahasiswaController.create);
+router.put("/:id", verifyToken, mahasiswaController.update);
+router.delete("/:id", verifyToken, mahasiswaController.remove);
 
 module.exports = router;

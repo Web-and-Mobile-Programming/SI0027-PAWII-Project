@@ -1,4 +1,4 @@
-// Mini Project - Pertemuan 13-14: Controller Mahasiswa (sudah lengkap, dari Pertemuan 11-12)
+// Solusi Referensi - Pertemuan 13-14: Controller Mahasiswa (dipertahankan dari Pertemuan 11-12)
 
 const Mahasiswa = require("../models/mahasiswaModel");
 

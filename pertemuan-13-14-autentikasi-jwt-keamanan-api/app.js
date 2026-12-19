@@ -1,5 +1,4 @@
-// Mini Project - Pertemuan 13-14: Koneksi MongoDB, Routing, Auth & Error Handling
-// Jalankan dengan: npm install && npm start (setelah menyalin .env.example menjadi .env)
+// Solusi Referensi - Pertemuan 13-14: Koneksi MongoDB, Routing, Auth & Error Handling
 
 require("express-async-errors");
 require("dotenv").config();
@@ -15,6 +14,8 @@ const mahasiswaRoutes = require("./routes/mahasiswaRoutes");
 const prodiRoutes = require("./routes/prodiRoutes");
 const errorHandler = require("./middlewares/errorHandler");
 
+// CORS (lihat Pertemuan 5) - wajib agar SPA (Pertemuan 17-25) di origin/port lain
+// dapat memanggil API ini langsung dari browser.
 app.use(cors());
 app.use(express.json());
 
@@ -22,6 +23,7 @@ app.use("/auth", authRoutes);
 app.use("/mahasiswa", mahasiswaRoutes);
 app.use("/prodi", prodiRoutes);
 
+// Middleware error handling - didaftarkan PALING AKHIR
 app.use(errorHandler);
 
 mongoose

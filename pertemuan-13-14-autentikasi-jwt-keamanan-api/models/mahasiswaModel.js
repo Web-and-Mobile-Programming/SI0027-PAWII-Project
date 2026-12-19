@@ -1,4 +1,4 @@
-// Mini Project - Pertemuan 13-14: Model Mahasiswa (sudah lengkap, dari Pertemuan 9-10)
+// Solusi Referensi - Pertemuan 13-14: Model Mahasiswa (dipertahankan dari Pertemuan 9-10)
 
 const mongoose = require("mongoose");
 

@@ -1,4 +1,4 @@
-// Mini Project - Pertemuan 13-14: Model User (sudah lengkap)
+// Solusi Referensi - Pertemuan 13-14: Model User untuk Autentikasi
 
 const mongoose = require("mongoose");
 

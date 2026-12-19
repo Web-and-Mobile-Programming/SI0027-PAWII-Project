@@ -1,4 +1,5 @@
-// Mini Project - Pertemuan 13-14: Middleware Error Handling Terpusat (sudah lengkap, dari Pertemuan 11-12)
+// Solusi Referensi - Pertemuan 13-14: Middleware Error Handling Terpusat (dipertahankan dari Pertemuan 11-12)
+// Didaftarkan PALING AKHIR pada app.js, setelah seluruh route.
 
 function errorHandler(err, req, res, next) {
   let status = err.status || 500;

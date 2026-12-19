@@ -1,4 +1,4 @@
-// Mini Project - Pertemuan 13-14: Route Auth (sudah lengkap)
+// Solusi Referensi - Pertemuan 13-14: Route Auth
 
 const express = require("express");
 const router = express.Router();

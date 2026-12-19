@@ -1,4 +1,4 @@
-// Mini Project - Pertemuan 13-14: Model Prodi (sudah lengkap)
+// Solusi Referensi - Pertemuan 13-14: Model Prodi (dipertahankan dari Pertemuan 9-10)
 
 const mongoose = require("mongoose");
 

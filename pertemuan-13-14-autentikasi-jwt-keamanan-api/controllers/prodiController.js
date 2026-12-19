@@ -1,4 +1,4 @@
-// Mini Project - Pertemuan 13-14: Controller Prodi (sudah lengkap)
+// Solusi Referensi - Pertemuan 13-14: Controller Prodi (dipertahankan dari Pertemuan 11-12)
 
 const Prodi = require("../models/prodiModel");
 
